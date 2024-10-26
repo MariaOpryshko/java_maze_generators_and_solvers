@@ -1,10 +1,10 @@
 package backend.academy;
 
+import backend.academy.logic.Engine;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
-import backend.academy.logic.Engine;
 import lombok.experimental.UtilityClass;
 
 @UtilityClass

@@ -1,13 +1,12 @@
 package backend.academy.presentation;
 
-
+import backend.academy.data.Coordinate;
+import backend.academy.data.Maze;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.function.Supplier;
-import backend.academy.data.Coordinate;
-import backend.academy.data.Maze;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -54,16 +53,18 @@ public class Display {
     }
 
     public void showMaze(Maze maze) {
+        PrintStream out = System.out;
         RenderImpl render = new RenderImpl();
         String mazePic = render.render(maze);
 
-        System.out.print(mazePic);
+        out.print(mazePic);
     }
 
-    public void showMaze(Maze maze, List<Coordinate> path){
+    public void showMaze(Maze maze, List<Coordinate> path) {
+        PrintStream out = System.out;
         RenderImpl render = new RenderImpl();
         String mazePic = render.render(maze, path);
 
-        System.out.print(mazePic);
+        out.print(mazePic);
     }
 }

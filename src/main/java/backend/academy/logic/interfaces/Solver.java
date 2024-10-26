@@ -1,10 +1,9 @@
 package backend.academy.logic.interfaces;
 
-import java.util.List;
-
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
+import java.util.List;
 
 public interface Solver {
-    public List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end);
+    List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end);
 }

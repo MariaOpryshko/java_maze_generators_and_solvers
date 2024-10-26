@@ -1,73 +1,98 @@
 package backend.academy.data;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 
 @Getter
 @Setter
-@RequiredArgsConstructor
 public final class Maze {
     private final int height;
     private final int width;
-    private final Cell[][] grid;
+    private Cell[][] grid;
 
-    public ArrayList<Cell> getPassageNeighbors (Cell cell) {
-        ArrayList<Cell> passageNeighbors = new ArrayList<Cell>();
+    public Maze(int height, int width) {
+        this.height = height;
+        this.width = width;
+        initGrid();
+    }
 
-        if (cell.row() > 0 
-            && grid[cell.row() - 1][cell.col()] != null 
-            && grid[cell.row() - 1][cell.col()].type() == Cell.Type.PASSAGE) {
+    private void initGrid() {
+        this.grid = new Cell[height][width];
+        for (int i = 0; i < height; i++) {
+            for (int j = 0; j < width; j++) {
+                this.grid[i][j] = new Cell(i, j, null);
+            }
+        }
+    }
 
-                Cell up = grid[cell.row() - 1][cell.col()];
-                passageNeighbors.add(up);
+    public ArrayList<Cell> getNeighbors(Cell cell) {
+        ArrayList<Cell> neighbors = new ArrayList<>();
+
+        if (cell.row() > 0) {
+            Cell up = grid[cell.row() - 1][cell.col()];
+            neighbors.add(up);
         }
 
-        if (cell.row() < height - 1 
-            && grid[cell.row() + 1][cell.col()] != null
-            && grid[cell.row() + 1][cell.col()].type() == Cell.Type.PASSAGE) {
-
-                Cell down = grid[cell.row() + 1][cell.col()];
-                passageNeighbors.add(down);
+        if (cell.row() < height - 1) {
+            Cell down = grid[cell.row() + 1][cell.col()];
+            neighbors.add(down);
         }
 
-        if (cell.col() > 0 
-            && grid[cell.row()][cell.col() - 1] != null
-            && grid[cell.row()][cell.col() - 1].type() == Cell.Type.PASSAGE) {
-
-                Cell left = grid[cell.row()][cell.col() - 1];
-                passageNeighbors.add(left);
+        if (cell.col() > 0) {
+            Cell left = grid[cell.row()][cell.col() - 1];
+            neighbors.add(left);
         }
 
-        if (cell.col() < width - 1 
-            && grid[cell.row()][cell.col() + 1] != null
-            && grid[cell.row()][cell.col() + 1].type() == Cell.Type.PASSAGE) {
-
-                Cell right = grid[cell.row()][cell.col() + 1];
-                passageNeighbors.add(right);
+        if (cell.col() < width - 1) {
+            Cell right = grid[cell.row()][cell.col() + 1];
+            neighbors.add(right);
         }
+
+        return neighbors;
+    }
+
+    public ArrayList<Cell> getPassageNeighbors(Cell cell) {
+
+        ArrayList<Cell> passageNeighbors = getNeighbors(cell);
+        passageNeighbors.removeIf(locCell -> locCell.type() == Cell.Type.WALL);
 
         return passageNeighbors;
     }
 
-    public ArrayList<Coordinate> getPassageNeighbors (Coordinate coordinate) {
+    public ArrayList<Coordinate> getPassageNeighbors(Coordinate coordinate) {
         Cell cell = new Cell(coordinate.row(), coordinate.col(), null);
 
-        ArrayList<Cell> passageNeighbors = getPassageNeighbors(cell);   
+        List<Cell> passageNeighbors = getPassageNeighbors(cell);
 
-        ArrayList<Coordinate> passageNeighborsCoordinates = passageNeighbors.stream()
-            .map(с -> new Coordinate(с.row(), с.col()))
+        ArrayList<Coordinate> neighborsCoordinates = passageNeighbors.stream()
+            .map(locCell -> new Coordinate(locCell.row(), locCell.col()))
             .collect(Collectors.toCollection(ArrayList::new));
 
-        return passageNeighborsCoordinates;
+        return neighborsCoordinates;
+    }
+
+    public ArrayList<Coordinate> getNewNeighbors(Coordinate coordinate) {
+        Cell cell = new Cell(coordinate.row(), coordinate.col(), null);
+
+        List<Cell> passageNeighbors = getNeighbors(cell)
+            .stream()
+            .filter(neighbor -> neighbor.type() == null)
+            .collect(Collectors.toList());
+
+        ArrayList<Coordinate> neighborsCoordinates = passageNeighbors.stream()
+            .map(locCell -> new Coordinate(locCell.row(), locCell.col()))
+            .collect(Collectors.toCollection(ArrayList::new));
+
+        return neighborsCoordinates;
     }
 
     public ArrayList<Coordinate> getAllPassages() {
         ArrayList<Coordinate> passages = new ArrayList<>();
 
-        for(Cell[] row : grid) {
+        for (Cell[] row : grid) {
             for (Cell cell : row) {
                 if (cell != null && cell.type() == Cell.Type.PASSAGE) {
                     passages.add(new Coordinate(cell.row(), cell.col()));
@@ -80,5 +105,9 @@ public final class Maze {
 
     public Cell getCell(Coordinate coordinate) {
         return grid[coordinate.row()][coordinate.col()];
+    }
+
+    public void setCell(Cell cell) {
+        grid[cell.row()][cell.col()] = cell;
     }
 }

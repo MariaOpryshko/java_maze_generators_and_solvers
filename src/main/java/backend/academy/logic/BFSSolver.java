@@ -1,27 +1,27 @@
 package backend.academy.logic;
 
-import java.util.ArrayList;
+import backend.academy.data.Cell;
+import backend.academy.data.Coordinate;
+import backend.academy.data.Maze;
+import backend.academy.logic.interfaces.PathConstructor;
+import backend.academy.logic.interfaces.Solver;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
-import backend.academy.data.Cell;
-import backend.academy.data.Coordinate;
-import backend.academy.data.Maze;
-import backend.academy.logic.interfaces.Solver;
 
-public class BFSSolver implements Solver {
+public class BFSSolver implements Solver, PathConstructor {
     @Override
-    public List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end){
+    public List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
 
         Cell startCell = maze.getCell(start);
-        if (startCell == null || startCell.type() == Cell.Type.WALL) {
+        if (startCell.isEmpty() || startCell.type() == Cell.Type.WALL) {
             return null;
         }
 
         Cell endCell = maze.getCell(end);
-        if (endCell == null || endCell.type() == Cell.Type.WALL) {
+        if (endCell.isEmpty() || endCell.type() == Cell.Type.WALL) {
             return null;
         }
 
@@ -35,12 +35,12 @@ public class BFSSolver implements Solver {
         queue.add(start);
 
         Map<Coordinate, Coordinate> pathMemory = new HashMap<>();
-            
-        while(!queue.isEmpty()) {
+
+        while (!queue.isEmpty()) {
             Coordinate curCoord = queue.poll();
 
             if (curCoord.equals(end)) {
-                return constructPath (start, end, pathMemory);
+                return constructPath(start, end, pathMemory);
             }
 
             for (Coordinate coordinate : maze.getPassageNeighbors(curCoord)) {
@@ -50,24 +50,7 @@ public class BFSSolver implements Solver {
                 }
             }
         }
-        
+
         return null;
     }
-
-    public List<Coordinate> constructPath(Coordinate start, Coordinate end, Map<Coordinate, Coordinate>pathMemory) {
-        List<Coordinate> path = new ArrayList<>();
-        path.add(end);
-
-        Coordinate curCoordinate = path.getLast();
-        
-        while (!curCoordinate.equals(start)) {
-            Coordinate nextCoordinate = pathMemory.get(curCoordinate);
-
-            path.add(nextCoordinate);
-            curCoordinate = nextCoordinate;
-        }
-
-        return path.reversed();
-    }
-    
 }
