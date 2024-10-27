@@ -63,28 +63,27 @@ public class KruskalGenerate implements Generator {
      */
     public void unionComponents(Cell pickedCell, Maze maze) {
         ArrayList<Cell> neighbors = maze.getPassageNeighbors(pickedCell);
-        neighbors.removeIf((cell) -> cell.isEmpty() || cell.type() != Cell.Type.PASSAGE);
 
-        Set<Integer> unionedComponents = new HashSet<Integer>();
+        Set<Integer> numsOfUnionedComponents = new HashSet<Integer>();
 
-        unionedComponents.addAll(
+        numsOfUnionedComponents.addAll(
             neighbors.stream()
                 .map(cell -> numByComponent.get(cell))
                 .collect(Collectors.toSet())
         );
 
-        int newComponentNum = unionedComponents.iterator().next();
-        unionedComponents.remove(newComponentNum);
+        int newComponentNum = numsOfUnionedComponents.iterator().next();
+        numsOfUnionedComponents.remove(newComponentNum);
 
         // проверка, что pickedCell не обьединяла один компонент сам с собой
-        if (!unionedComponents.isEmpty()) {
+        if (!numsOfUnionedComponents.isEmpty()) {
 
             maze.setCell(pickedCell);
 
             componentsByNum.get(newComponentNum).add(pickedCell);
             numByComponent.put(pickedCell, newComponentNum);
 
-            for (int componentNum : unionedComponents) {
+            for (int componentNum : numsOfUnionedComponents) {
                 Set<Cell> cellsInUnionedComponent = componentsByNum.get(componentNum);
                 componentsByNum.get(newComponentNum).addAll(cellsInUnionedComponent);
 

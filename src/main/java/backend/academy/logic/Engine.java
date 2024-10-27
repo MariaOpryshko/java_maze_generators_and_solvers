@@ -112,7 +112,7 @@ public class Engine {
 
             randomIndex = RANDOM.nextInt(passages.size());
             end = passages.get(randomIndex);
-        } while (start.equals(end));
+        } while (start.equals(end) && start.distanceTo(end) < (maze.height() + maze.width()) / 2);
 
         return new ArrayList<>(Arrays.asList(start, end));
     }

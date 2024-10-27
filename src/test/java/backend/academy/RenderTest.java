@@ -1,15 +1,15 @@
 package backend.academy;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import java.util.List;
-import org.junit.jupiter.api.Test;
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
 import backend.academy.logic.solvers.BFSSolver;
 import backend.academy.presentation.RenderImpl;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class RenderCheck {
+public class RenderTest {
     private static final int FRAME_WIDTH = 1;
     private static final char FRAME_SYM = '\u2588';
     private static final char PATH_SYM = '\u25AB';

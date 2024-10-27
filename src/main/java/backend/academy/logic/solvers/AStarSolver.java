@@ -25,7 +25,7 @@ public class AStarSolver implements Solver, PathConstructor {
             return null;
         }
         Map<Coordinate, Integer> hCost = new HashMap<>();
-        hCost.put(start, distance(start, end));
+        hCost.put(start, start.distanceTo(end));
 
         Map<Coordinate, Integer> gCost = new HashMap<>();
         gCost.put(start, 0);
@@ -49,17 +49,13 @@ public class AStarSolver implements Solver, PathConstructor {
                 if (!pathMemory.containsKey(coordinate)) {
                     pathMemory.put(coordinate, curCoord);
                     gCost.put(coordinate, gCost.get(curCoord) + 1);
-                    hCost.put(coordinate, distance(coordinate, end));
+                    hCost.put(coordinate, coordinate.distanceTo(end));
                     queue.add(coordinate);
                 }
             }
         }
 
         return null;
-    }
-
-    private static int distance(Coordinate a, Coordinate b) {
-        return Math.abs(a.row() - b.row()) + Math.abs(a.col() - b.col());
     }
 
 }
