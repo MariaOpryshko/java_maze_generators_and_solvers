@@ -32,22 +32,22 @@ public final class Maze {
         ArrayList<Cell> neighbors = new ArrayList<>();
 
         if (cell.row() > 0) {
-            Cell up = grid[cell.row() - 1][cell.col()];
+            Cell up = getCell(new Coordinate(cell.row() - 1, cell.col()));
             neighbors.add(up);
         }
 
         if (cell.row() < height - 1) {
-            Cell down = grid[cell.row() + 1][cell.col()];
+            Cell down = getCell(new Coordinate(cell.row() + 1, cell.col()));
             neighbors.add(down);
         }
 
         if (cell.col() > 0) {
-            Cell left = grid[cell.row()][cell.col() - 1];
+            Cell left = getCell(new Coordinate(cell.row(), cell.col() - 1));
             neighbors.add(left);
         }
 
         if (cell.col() < width - 1) {
-            Cell right = grid[cell.row()][cell.col() + 1];
+            Cell right = getCell(new Coordinate(cell.row(), cell.col() + 1));
             neighbors.add(right);
         }
 
@@ -55,9 +55,8 @@ public final class Maze {
     }
 
     public ArrayList<Cell> getPassageNeighbors(Cell cell) {
-
         ArrayList<Cell> passageNeighbors = getNeighbors(cell);
-        passageNeighbors.removeIf(locCell -> locCell.type() == Cell.Type.WALL);
+        passageNeighbors.removeIf(locCell -> locCell.type() != Cell.Type.PASSAGE);
 
         return passageNeighbors;
     }
@@ -74,7 +73,7 @@ public final class Maze {
         return neighborsCoordinates;
     }
 
-    public ArrayList<Coordinate> getNewNeighbors(Coordinate coordinate) {
+    public ArrayList<Coordinate> getUnsetNeighbors(Coordinate coordinate) {
         Cell cell = new Cell(coordinate.row(), coordinate.col(), null);
 
         List<Cell> passageNeighbors = getNeighbors(cell)

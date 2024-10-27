@@ -5,6 +5,7 @@ import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
 import backend.academy.logic.interfaces.Generator;
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class PrimGenerator implements Generator {
 
@@ -17,13 +18,14 @@ public class PrimGenerator implements Generator {
 
         while (!waitList.isEmpty()) {
             Coordinate curCoordinate = waitList.remove(0);
+            Collections.shuffle(waitList);
 
             if (maze.getCell(curCoordinate).isEmpty()) {
 
                 Cell curCell = new Cell(curCoordinate.row(), curCoordinate.col(), Cell.Type.PASSAGE);
                 maze.setCell(curCell);
 
-                ArrayList<Coordinate> newNeighbors = maze.getNewNeighbors(curCoordinate);
+                ArrayList<Coordinate> newNeighbors = maze.getUnsetNeighbors(curCoordinate);
 
                 ArrayList<Coordinate> wallList = new ArrayList<>(newNeighbors);
                 wallList.retainAll(waitList);
@@ -41,4 +43,12 @@ public class PrimGenerator implements Generator {
 
         return maze;
     }
+
+    // private Coordinate pickRand(ArrayList<Coordinate> cells) {
+    //     Random random = new Random();
+
+    //     int randIndex = random.nextInt(cells.size());
+
+    //     return cells.get(randIndex);
+    // }
 }

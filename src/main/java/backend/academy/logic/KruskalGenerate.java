@@ -4,6 +4,7 @@ import backend.academy.data.Cell;
 import backend.academy.data.Maze;
 import backend.academy.logic.interfaces.Generator;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -24,6 +25,7 @@ public class KruskalGenerate implements Generator {
         while (componentsByNum.size() != 1) {
 
             Cell pickedWall = wallsWaitList.remove(0);
+            Collections.shuffle(wallsWaitList);
 
             wallsWaitList.remove(pickedWall);
             Cell pickedPassageCell = new Cell(pickedWall.row(), pickedWall.col(), Cell.Type.PASSAGE);

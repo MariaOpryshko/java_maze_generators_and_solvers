@@ -13,7 +13,12 @@ import java.util.Random;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import lombok.Getter;
+import lombok.Setter;
 
+
+@Getter
+@Setter
 public class Engine {
     Scanner scanner;
     Display display;
