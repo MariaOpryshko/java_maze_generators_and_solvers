@@ -1,4 +1,4 @@
-package backend.academy.logic.interfaces;
+package backend.academy.logic.generators.intefaces;
 
 import backend.academy.data.Maze;
 

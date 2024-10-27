@@ -1,17 +1,18 @@
-package backend.academy.logic;
+package backend.academy.logic.solvers;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.interfaces.PathConstructor;
-import backend.academy.logic.interfaces.Solver;
+import backend.academy.logic.solvers.interfaces.PathConstructor;
+import backend.academy.logic.solvers.interfaces.Solver;
+
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.PriorityQueue;
+import java.util.Queue;
 
-public class AStarSolver implements Solver, PathConstructor {
-
+public class BFSSolver implements Solver, PathConstructor {
     @Override
     public List<Coordinate> solve(Maze maze, Coordinate start, Coordinate end) {
 
@@ -24,16 +25,14 @@ public class AStarSolver implements Solver, PathConstructor {
         if (endCell.isEmpty() || endCell.type() == Cell.Type.WALL) {
             return null;
         }
-        Map<Coordinate, Integer> hCost = new HashMap<>();
-        hCost.put(start, distance(start, end));
 
-        Map<Coordinate, Integer> gCost = new HashMap<>();
-        gCost.put(start, 0);
+        List<Coordinate> path = bfs(maze, start, end);
 
-        PriorityQueue<Coordinate> queue = new PriorityQueue<>(
-            (coord1, coord2) -> Integer.compare(hCost.get(coord1) + gCost.get(coord1),
-                                                hCost.get(coord2) + gCost.get(coord2)));
+        return path;
+    }
 
+    public List<Coordinate> bfs(Maze maze, Coordinate start, Coordinate end) {
+        Queue<Coordinate> queue = new LinkedList<>();
         queue.add(start);
 
         Map<Coordinate, Coordinate> pathMemory = new HashMap<>();
@@ -48,8 +47,6 @@ public class AStarSolver implements Solver, PathConstructor {
             for (Coordinate coordinate : maze.getPassageNeighbors(curCoord)) {
                 if (!pathMemory.containsKey(coordinate)) {
                     pathMemory.put(coordinate, curCoord);
-                    gCost.put(coordinate, gCost.get(curCoord) + 1);
-                    hCost.put(coordinate, distance(coordinate, end));
                     queue.add(coordinate);
                 }
             }
@@ -57,9 +54,4 @@ public class AStarSolver implements Solver, PathConstructor {
 
         return null;
     }
-
-    private static int distance(Coordinate a, Coordinate b) {
-        return Math.abs(a.row() - b.row()) + Math.abs(a.col() - b.col());
-    }
-
 }

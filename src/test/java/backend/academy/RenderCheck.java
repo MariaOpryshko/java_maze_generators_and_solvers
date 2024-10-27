@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.BFSSolver;
+import backend.academy.logic.solvers.BFSSolver;
 import backend.academy.presentation.RenderImpl;
 
 public class RenderCheck {

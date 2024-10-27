@@ -1,8 +1,9 @@
-package backend.academy.logic;
+package backend.academy.logic.generators;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Maze;
-import backend.academy.logic.interfaces.Generator;
+import backend.academy.logic.generators.intefaces.Generator;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

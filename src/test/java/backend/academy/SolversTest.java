@@ -15,13 +15,13 @@ import org.junit.jupiter.api.Test;
 
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.KruskalGenerate;
-import backend.academy.logic.PrimGenerator;
-import backend.academy.logic.AStarSolver;
-import backend.academy.logic.BFSSolver;
+import backend.academy.logic.generators.KruskalGenerate;
+import backend.academy.logic.generators.PrimGenerator;
+import backend.academy.logic.generators.intefaces.Generator;
 import backend.academy.logic.Engine;
-import backend.academy.logic.interfaces.Solver;
-import backend.academy.logic.interfaces.Generator;
+import backend.academy.logic.solvers.AStarSolver;
+import backend.academy.logic.solvers.BFSSolver;
+import backend.academy.logic.solvers.interfaces.Solver;
 
 public class SolversTest {
     @Test

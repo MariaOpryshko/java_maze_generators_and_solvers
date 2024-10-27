@@ -2,8 +2,12 @@ package backend.academy.logic;
 
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.interfaces.Generator;
-import backend.academy.logic.interfaces.Solver;
+import backend.academy.logic.generators.KruskalGenerate;
+import backend.academy.logic.generators.PrimGenerator;
+import backend.academy.logic.generators.intefaces.Generator;
+import backend.academy.logic.solvers.AStarSolver;
+import backend.academy.logic.solvers.BFSSolver;
+import backend.academy.logic.solvers.interfaces.Solver;
 import backend.academy.presentation.Display;
 import java.security.SecureRandom;
 import java.util.ArrayList;
