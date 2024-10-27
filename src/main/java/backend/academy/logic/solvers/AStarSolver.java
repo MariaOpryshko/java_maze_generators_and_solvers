@@ -5,7 +5,6 @@ import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
 import backend.academy.logic.solvers.interfaces.PathConstructor;
 import backend.academy.logic.solvers.interfaces.Solver;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

@@ -4,7 +4,6 @@ import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
 import backend.academy.logic.generators.intefaces.Generator;
-
 import java.util.ArrayList;
 import java.util.Collections;
 
