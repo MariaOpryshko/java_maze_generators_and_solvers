@@ -1,80 +1,47 @@
 package backend.academy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
-import backend.academy.data.Cell;
-import backend.academy.data.Coordinate;
-import backend.academy.data.Maze;
 import backend.academy.logic.Engine;
-import backend.academy.logic.generators.KruskalGenerate;
-import backend.academy.logic.generators.PrimGenerator;
-import backend.academy.logic.generators.intefaces.Generator;
-import backend.academy.logic.solvers.AStarSolver;
-import backend.academy.logic.solvers.BFSSolver;
-import backend.academy.logic.solvers.interfaces.Solver;
+import backend.academy.logic.generator.PrimGenerator;
+import backend.academy.logic.solver.BFSSolver;
 
 public class EngineTest {
-    private static final String KRUSKAL_GENERATOR = "Kruskal";
-    private static final String PRIM_GENERATOR = "Prim";
-
-    private static final String ASTAR_GENERATOR = "A-star";
-    private static final String BFS_GENERATOR = "BFS";
+    private final String input;
     
-    @Test
-    public void chooseGeneratorTest() {
-        StringBuilder generatorsTypes = new StringBuilder();
-        generatorsTypes.append(KRUSKAL_GENERATOR)
-                       .append(System.lineSeparator())
-                       .append(PRIM_GENERATOR);
+    private static final int mazeHeight = 20;
+    private static final int mazeWidth = 20;
 
-        Scanner scanner = new Scanner(generatorsTypes.toString());
-        Engine engine = new Engine(scanner);
+    private static final String primGenerator = "Prim";
+    private static final String bfsSolver = "BFS";
 
-        Generator chosenGenerator1 = engine.chooseGenerator();
-        Generator chosenGenerator2 = engine.chooseGenerator();
+    public EngineTest() {
+        StringBuilder inputBuilder = new StringBuilder();
 
-        assertEquals(KruskalGenerate.class, chosenGenerator1.getClass());
-        assertEquals(PrimGenerator.class, chosenGenerator2.getClass());
+        inputBuilder.append(mazeHeight)
+            .append(System.lineSeparator())
+            .append(mazeWidth)
+            .append(System.lineSeparator())
+            .append(primGenerator)
+            .append(System.lineSeparator())
+            .append(bfsSolver)
+            .append(System.lineSeparator());
+
+        this.input = inputBuilder.toString();
     }
 
-    @Test
-    public void chooseSolverTest() {
-        StringBuilder solversTypes = new StringBuilder();
-        solversTypes.append(ASTAR_GENERATOR)
-                       .append(System.lineSeparator())
-                       .append(BFS_GENERATOR);
-
-        Scanner scanner = new Scanner(solversTypes.toString());
+    @Test 
+    public void startTest() {
+        Scanner scanner = new Scanner(input);
         Engine engine = new Engine(scanner);
+        
+        engine.start();
 
-        Solver chosenSolver1 = engine.chooseSolver();
-        Solver chosenSolver2 = engine.chooseSolver();
-
-        assertEquals(AStarSolver.class, chosenSolver1.getClass());
-        assertEquals(BFSSolver.class, chosenSolver2.getClass());
+        assertEquals(engine.mazeHeight(), mazeHeight);
+        assertEquals(engine.mazeWidth(), mazeWidth);
+        assertEquals(engine.generator().getClass(), PrimGenerator.class);
+        assertEquals(engine.solver().getClass(), BFSSolver.class);
     }
 
-    @Test
-    public void chooseStartAndEndTest() {
-        InputStream inputStream = System.in;
-        Scanner scanner = new Scanner(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
-        Engine engine = new Engine(scanner);
-
-        Generator generator = new PrimGenerator();
-        Maze maze = generator.generate(25, 25);
-
-        ArrayList<Coordinate> startAndEnd = engine.chooseStartAndEnd(maze);
-
-        Coordinate start = startAndEnd.getFirst();
-        Coordinate end = startAndEnd.getLast();
-
-        assertEquals(2, startAndEnd.size());
-        assertEquals(maze.getCell(start).type(), Cell.Type.PASSAGE);
-        assertEquals(maze.getCell(end).type(), Cell.Type.PASSAGE);
-    }
 }

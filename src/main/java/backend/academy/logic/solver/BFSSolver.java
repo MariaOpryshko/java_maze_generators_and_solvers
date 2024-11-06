@@ -1,10 +1,10 @@
-package backend.academy.logic.solvers;
+package backend.academy.logic.solver;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.solvers.interfaces.PathConstructor;
-import backend.academy.logic.solvers.interfaces.Solver;
+import backend.academy.logic.solver.api.PathConstructor;
+import backend.academy.logic.solver.api.Solver;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -17,12 +17,12 @@ public class BFSSolver implements Solver, PathConstructor {
 
         Cell startCell = maze.getCell(start);
         if (startCell.isEmpty() || startCell.type() == Cell.Type.WALL) {
-            return null;
+            return List.of();
         }
 
         Cell endCell = maze.getCell(end);
         if (endCell.isEmpty() || endCell.type() == Cell.Type.WALL) {
-            return null;
+            return List.of();
         }
 
         List<Coordinate> path = bfs(maze, start, end);
@@ -30,7 +30,7 @@ public class BFSSolver implements Solver, PathConstructor {
         return path;
     }
 
-    public List<Coordinate> bfs(Maze maze, Coordinate start, Coordinate end) {
+    private List<Coordinate> bfs(Maze maze, Coordinate start, Coordinate end) {
         Queue<Coordinate> queue = new LinkedList<>();
         queue.add(start);
 
@@ -51,6 +51,6 @@ public class BFSSolver implements Solver, PathConstructor {
             }
         }
 
-        return null;
+        return List.of();
     }
 }

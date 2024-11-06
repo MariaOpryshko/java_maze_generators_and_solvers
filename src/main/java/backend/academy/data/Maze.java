@@ -28,8 +28,8 @@ public final class Maze {
         }
     }
 
-    public ArrayList<Cell> getNeighbors(Cell cell) {
-        ArrayList<Cell> neighbors = new ArrayList<>();
+    public List<Cell> getNeighbors(Cell cell) {
+        List<Cell> neighbors = new ArrayList<>();
 
         if (cell.row() > 0) {
             Cell up = getCell(new Coordinate(cell.row() - 1, cell.col()));
@@ -54,46 +54,46 @@ public final class Maze {
         return neighbors;
     }
 
-    public ArrayList<Cell> getPassageNeighbors(Cell cell) {
-        ArrayList<Cell> passageNeighbors = getNeighbors(cell);
+    public List<Cell> getPassageNeighbors(Cell cell) {
+        List<Cell> passageNeighbors = getNeighbors(cell);
         passageNeighbors.removeIf(locCell -> locCell.type() != Cell.Type.PASSAGE);
 
         return passageNeighbors;
     }
 
-    public ArrayList<Coordinate> getPassageNeighbors(Coordinate coordinate) {
+    public List<Coordinate> getPassageNeighbors(Coordinate coordinate) {
         Cell cell = new Cell(coordinate.row(), coordinate.col(), null);
 
         List<Cell> passageNeighbors = getPassageNeighbors(cell);
 
-        ArrayList<Coordinate> neighborsCoordinates = passageNeighbors.stream()
+        List<Coordinate> neighborsCoordinates = passageNeighbors.stream()
             .map(locCell -> new Coordinate(locCell.row(), locCell.col()))
             .collect(Collectors.toCollection(ArrayList::new));
 
         return neighborsCoordinates;
     }
 
-    public ArrayList<Coordinate> getUnsetNeighbors(Coordinate coordinate) {
+    public List<Coordinate> getUnsetNeighbors(Coordinate coordinate) {
         Cell cell = new Cell(coordinate.row(), coordinate.col(), null);
 
         List<Cell> passageNeighbors = getNeighbors(cell)
             .stream()
             .filter(neighbor -> neighbor.type() == null)
-            .collect(Collectors.toList());
+            .toList();
 
-        ArrayList<Coordinate> neighborsCoordinates = passageNeighbors.stream()
+        List<Coordinate> neighborsCoordinates = passageNeighbors.stream()
             .map(locCell -> new Coordinate(locCell.row(), locCell.col()))
             .collect(Collectors.toCollection(ArrayList::new));
 
         return neighborsCoordinates;
     }
 
-    public ArrayList<Coordinate> getAllPassages() {
-        ArrayList<Coordinate> passages = new ArrayList<>();
+    public List<Coordinate> getAllPassages() {
+        List<Coordinate> passages = new ArrayList<>();
 
         for (Cell[] row : grid) {
             for (Cell cell : row) {
-                if (cell != null && cell.type() == Cell.Type.PASSAGE) {
+                if (cell.type() == Cell.Type.PASSAGE) {
                     passages.add(new Coordinate(cell.row(), cell.col()));
                 }
             }

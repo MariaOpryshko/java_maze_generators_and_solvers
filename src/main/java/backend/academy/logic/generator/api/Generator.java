@@ -1,4 +1,4 @@
-package backend.academy.logic.generators.intefaces;
+package backend.academy.logic.generator.api;
 
 import backend.academy.data.Maze;
 

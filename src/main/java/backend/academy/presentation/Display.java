@@ -2,66 +2,74 @@ package backend.academy.presentation;
 
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
+import backend.academy.data.api.NumberedOption;
 import java.io.PrintStream;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.function.Supplier;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class Display {
-    private Scanner scanner;
+    private final Scanner scanner;
+    private final PrintStream out;
 
-    private static final int MAX_DATA_LENGTH = 5;
+    private static final String INVALID_INPUT_MESSAGE = "Invalid input";
 
     public Display(Scanner scanner) {
         this.scanner = scanner;
+        this.out = System.out;
     }
 
-    public <T> T choose(String name, ArrayList<T> validData, Supplier<T> inputProvider) {
-        PrintStream out = System.out;
+    public <T extends Enum<T> & NumberedOption> T chooseFromEnum(String message, Class<T> enumClass) {
+        T choice = null;
 
-        StringBuilder validDataString = new StringBuilder();
-        if (validData.size() > MAX_DATA_LENGTH) {
-            validDataString.append(validData.getFirst())
-                           .append(" ... ")
-                           .append(validData.getLast());
-        } else {
-            validDataString.append(validData);
+        while (choice == null) {
+            out.println(message);
+
+            // отображение вариантов выбора
+            NumberedOption.displayOptions(enumClass);
+
+            String input = scanner.nextLine().trim();
+
+            // парсер ввода пользователя, null если ввод некорректный
+            choice = NumberedOption.parseInput(enumClass, input);
+
+            if (choice == null) {
+                out.println(INVALID_INPUT_MESSAGE);
+            }
         }
 
-        StringBuilder chooseMsg = new StringBuilder();
-        chooseMsg.append("Choose ")
-                 .append(name)
-                 .append(System.lineSeparator())
-                 .append(validDataString)
-                 .append(": ");
-        out.println(chooseMsg);
-
-        T choice = inputProvider.get();
-
-        while (!validData.contains(choice)) {
-            out.println("Invalid input for " + name);
-            out.println(chooseMsg);
-
-            choice = inputProvider.get();
-        }
         return choice;
     }
 
-    public void showMaze(Maze maze) {
-        PrintStream out = System.out;
-        RenderImpl render = new RenderImpl();
-        String mazePic = render.render(maze);
+    public int chooseInt(String message, int minValue, int maxValue) {
 
-        out.print(mazePic);
+        StringBuilder chooseMsg = new StringBuilder();
+        chooseMsg.append(message)
+                 .append(System.lineSeparator())
+                 .append(minValue)
+                 .append(" ... ")
+                 .append(maxValue);
+
+        out.println(chooseMsg);
+
+        int choice = scanner.nextInt();
+        scanner.nextLine();
+
+        while (choice < minValue || choice > maxValue) {
+            out.println(INVALID_INPUT_MESSAGE);
+            out.println(chooseMsg);
+
+            choice = scanner.nextInt();
+            scanner.nextLine();
+        }
+
+        return choice;
     }
 
     public void showMaze(Maze maze, List<Coordinate> path) {
-        PrintStream out = System.out;
         RenderImpl render = new RenderImpl();
         String mazePic = render.render(maze, path);
 

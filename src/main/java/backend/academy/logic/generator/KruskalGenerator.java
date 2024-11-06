@@ -1,21 +1,27 @@
-package backend.academy.logic.generators;
+package backend.academy.logic.generator;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Maze;
-import backend.academy.logic.generators.intefaces.Generator;
+import backend.academy.logic.generator.api.Generator;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class KruskalGenerate implements Generator {
+public class KruskalGenerator implements Generator {
+    private final Map<Integer, Set<Cell>> componentsByNum;
+    private final Map<Cell, Integer> numByComponent;
+    private final List<Cell> wallsWaitList;
 
-    Map<Integer, Set<Cell>> componentsByNum = new HashMap<Integer, Set<Cell>>();
-    Map<Cell, Integer> numByComponent = new HashMap<Cell, Integer>();
-    ArrayList<Cell> wallsWaitList = new ArrayList<Cell>();
+    public KruskalGenerator() {
+        componentsByNum = new HashMap<>();
+        numByComponent = new HashMap<>();
+        wallsWaitList = new ArrayList<>();
+    }
 
     @Override
     public Maze generate(int height, int width) {
@@ -24,7 +30,7 @@ public class KruskalGenerate implements Generator {
 
         while (componentsByNum.size() != 1) {
 
-            Cell pickedWall = wallsWaitList.remove(0);
+            Cell pickedWall = wallsWaitList.removeFirst();
             Collections.shuffle(wallsWaitList);
 
             wallsWaitList.remove(pickedWall);
@@ -36,7 +42,7 @@ public class KruskalGenerate implements Generator {
         return maze;
     }
 
-    public void mazeFirstInit(Maze maze) {
+    private void mazeFirstInit(Maze maze) {
         int componentNum = 1;
 
         for (int i = 0; i < maze.height(); i++) {
@@ -57,20 +63,13 @@ public class KruskalGenerate implements Generator {
         }
     }
 
-    /**
-     * Refactor components that are unioned after pickedCell will be a PASSAGE.
-     * If pickedCell connects one component to itself, then pickedCell remains WALL cell.
-     */
+    // Обьединение компонент после превращения выбранной ячейки pickedCell в проход
+    // Если выбранная ячейка соединяет компоненту саму с собой, то ячейка остается стеной
     public void unionComponents(Cell pickedCell, Maze maze) {
-        ArrayList<Cell> neighbors = maze.getPassageNeighbors(pickedCell);
+        List<Cell> neighbors = maze.getPassageNeighbors(pickedCell);
 
-        Set<Integer> numsOfUnionedComponents = new HashSet<Integer>();
-
-        numsOfUnionedComponents.addAll(
-            neighbors.stream()
-                .map(cell -> numByComponent.get(cell))
-                .collect(Collectors.toSet())
-        );
+        Set<Integer> numsOfUnionedComponents = neighbors.stream()
+            .map(numByComponent::get).collect(Collectors.toSet());
 
         int newComponentNum = numsOfUnionedComponents.iterator().next();
         numsOfUnionedComponents.remove(newComponentNum);

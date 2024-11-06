@@ -1,23 +1,23 @@
-package backend.academy.logic.generators;
+package backend.academy.logic.generator;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.generators.intefaces.Generator;
+import backend.academy.logic.generator.api.Generator;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class PrimGenerator implements Generator {
-
     @Override
     public Maze generate(int height, int width) {
         Maze maze = new Maze(height, width);
 
-        ArrayList<Coordinate> waitList = new ArrayList<>();
+        List<Coordinate> waitList = new ArrayList<>();
         waitList.add(new Coordinate(0, 0));
 
         while (!waitList.isEmpty()) {
-            Coordinate curCoordinate = waitList.remove(0);
+            Coordinate curCoordinate = waitList.removeFirst();
             Collections.shuffle(waitList);
 
             if (maze.getCell(curCoordinate).isEmpty()) {
@@ -25,11 +25,11 @@ public class PrimGenerator implements Generator {
                 Cell curCell = new Cell(curCoordinate.row(), curCoordinate.col(), Cell.Type.PASSAGE);
                 maze.setCell(curCell);
 
-                ArrayList<Coordinate> newNeighbors = maze.getUnsetNeighbors(curCoordinate);
 
-                ArrayList<Coordinate> wallList = new ArrayList<>(newNeighbors);
+                List<Coordinate> wallList = maze.getUnsetNeighbors(curCoordinate);
                 wallList.retainAll(waitList);
 
+                List<Coordinate> newNeighbors = maze.getUnsetNeighbors(curCoordinate);
                 newNeighbors.removeAll(wallList);
 
                 for (Coordinate wallCoordinate : wallList) {
@@ -43,12 +43,4 @@ public class PrimGenerator implements Generator {
 
         return maze;
     }
-
-    // private Coordinate pickRand(ArrayList<Coordinate> cells) {
-    //     Random random = new Random();
-
-    //     int randIndex = random.nextInt(cells.size());
-
-    //     return cells.get(randIndex);
-    // }
 }

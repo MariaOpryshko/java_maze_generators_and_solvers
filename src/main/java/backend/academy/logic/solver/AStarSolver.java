@@ -1,10 +1,11 @@
-package backend.academy.logic.solvers;
+package backend.academy.logic.solver;
 
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.solvers.interfaces.PathConstructor;
-import backend.academy.logic.solvers.interfaces.Solver;
+import backend.academy.logic.solver.api.PathConstructor;
+import backend.academy.logic.solver.api.Solver;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,12 +18,12 @@ public class AStarSolver implements Solver, PathConstructor {
 
         Cell startCell = maze.getCell(start);
         if (startCell.isEmpty() || startCell.type() == Cell.Type.WALL) {
-            return null;
+            return List.of();
         }
 
         Cell endCell = maze.getCell(end);
         if (endCell.isEmpty() || endCell.type() == Cell.Type.WALL) {
-            return null;
+            return List.of();
         }
         Map<Coordinate, Integer> hCost = new HashMap<>();
         hCost.put(start, start.distanceTo(end));
@@ -31,8 +32,7 @@ public class AStarSolver implements Solver, PathConstructor {
         gCost.put(start, 0);
 
         PriorityQueue<Coordinate> queue = new PriorityQueue<>(
-            (coord1, coord2) -> Integer.compare(hCost.get(coord1) + gCost.get(coord1),
-                                                hCost.get(coord2) + gCost.get(coord2)));
+            Comparator.comparingInt(coord -> hCost.get(coord) + gCost.get(coord)));
 
         queue.add(start);
 
@@ -55,7 +55,6 @@ public class AStarSolver implements Solver, PathConstructor {
             }
         }
 
-        return null;
+        return List.of();
     }
-
 }

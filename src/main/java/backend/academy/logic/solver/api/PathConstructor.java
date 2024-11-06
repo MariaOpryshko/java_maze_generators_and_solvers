@@ -1,4 +1,4 @@
-package backend.academy.logic.solvers.interfaces;
+package backend.academy.logic.solver.api;
 
 import backend.academy.data.Coordinate;
 import java.util.ArrayList;
