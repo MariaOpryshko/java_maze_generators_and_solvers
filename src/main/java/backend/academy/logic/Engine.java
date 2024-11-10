@@ -43,6 +43,10 @@ public class Engine {
 
     public Engine(Scanner scanner) {
         this.display = new Display(scanner);
+        this.generator = null;
+        this.solver = null;
+        this.mazeHeight = 0;
+        this.mazeWidth = 0;
     }
 
     public void start() {

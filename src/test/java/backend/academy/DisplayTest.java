@@ -1,6 +1,9 @@
 package backend.academy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
 import java.util.Scanner;
 import org.junit.jupiter.api.Test;
 
@@ -12,11 +15,10 @@ public class DisplayTest {
     private static final int maxVal = 10;
     private static final String message = "Choose";
 
-    private static final String validInputInt = "7\n";
-    private static final String invalidInputInt = "2\n5\n";
+    private static final int validInt = 7;
+    private static final int invalidInt = 2;
 
-    private static final String validInputEnum = "First\n";
-    private static final String invalidInputEnum = "5\n2\n";
+    private static final String invalidInputEnum = "5";
 
     private enum TestEnum implements NumberedOption {
         FIRST(1), SECOND(2);
@@ -34,29 +36,35 @@ public class DisplayTest {
     }
 
     @Test
-    void chooseIntTest_PositivInput() {
-        Scanner scanner = new Scanner(validInputInt);
+    void chooseIntTest_PositiveInput() {
+        Scanner scanner = mock(Scanner.class);
         Display display = new Display(scanner);
+
+        when(scanner.nextInt()).thenReturn(validInt);
 
         int result = display.chooseInt(message, minVal, maxVal);
 
-        assertEquals(result, 7);
+        assertEquals(result, validInt);
     }
 
     @Test
     void chooseIntTest_NegativeInput() {
-        Scanner scanner = new Scanner(invalidInputInt);
+        Scanner scanner = mock(Scanner.class);
         Display display = new Display(scanner);
+
+        when(scanner.nextInt()).thenReturn(invalidInt, validInt);
 
         int result = display.chooseInt(message, minVal, maxVal);
 
-        assertEquals(result, 5);
+        assertEquals(result, validInt);
     }
 
     @Test
     void chooseFromEnumTest_PositiveInput() {
-        Scanner scanner = new Scanner(validInputEnum);
+        Scanner scanner = mock(Scanner.class);
         Display display = new Display(scanner);
+
+        when(scanner.nextLine()).thenReturn(TestEnum.FIRST.toString());
 
         TestEnum result = display.chooseFromEnum(message, TestEnum.class);
 
@@ -64,9 +72,11 @@ public class DisplayTest {
     }
 
     @Test
-    void chooseFromEnumTest_NegatveInput() {
-        Scanner scanner = new Scanner(invalidInputEnum);
+    void chooseFromEnumTest_NegativeInput() {
+        Scanner scanner = mock(Scanner.class);
         Display display = new Display(scanner);
+
+        when(scanner.nextLine()).thenReturn(invalidInputEnum, String.valueOf(TestEnum.SECOND.getOptionNumber()));
 
         TestEnum result = display.chooseFromEnum(message, TestEnum.class);
 

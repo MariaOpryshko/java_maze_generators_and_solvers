@@ -11,22 +11,16 @@ import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
 
 public class MazeTest {
-    private final Maze mazeWithPassageRow;
-    private final Maze mazeWithNoPassages;
-    private final List<Coordinate> firstRow;
 
     private static final int MAZE_WIDTH = 5;
     private static final int MAZE_HEIGHT = 5;
 
-    public MazeTest() {
-        this.mazeWithPassageRow = initMazeWithPassageRow();
-        this.mazeWithNoPassages = initMazeWithNoPassages();
-        this.firstRow = firstRowCoordinates();
-    }
-
     @Test
     public void getAllPassages_FirstRowIsPassage() {
-        List<Coordinate> passageCoordinates = mazeWithPassageRow.getAllPassages();
+        Maze maze = initMazeWithPassageRow();
+        List<Coordinate> firstRow = firstRowCoordinates();
+        
+        List<Coordinate> passageCoordinates = maze.getAllPassages();
 
         assertEquals(firstRow.size(), passageCoordinates.size());
         assertTrue(passageCoordinates.containsAll(firstRow));
@@ -34,10 +28,10 @@ public class MazeTest {
 
     @Test
     public void getAllPassages_NoPassages() {
+        Maze maze = initMazeWithNoPassages();
 
-        List<Coordinate> passageCoordinates = mazeWithNoPassages.getAllPassages();
+        List<Coordinate> passageCoordinates = maze.getAllPassages();
 
-        assertEquals(0, passageCoordinates.size());
         assertTrue(passageCoordinates.isEmpty());
     }
 
@@ -49,10 +43,7 @@ public class MazeTest {
         Cell right = maze.getCell(new Coordinate(0, 1));
         Cell down = maze.getCell(new Coordinate(1, 0));
 
-        List<Cell> expectedNeighbors = new ArrayList<>();
-        expectedNeighbors.add(right);
-        expectedNeighbors.add(down);
-
+        List<Cell> expectedNeighbors = List.of(right, down);
 
         List<Cell> neighbors = maze.getNeighbors(cornerCell);
 
@@ -71,11 +62,7 @@ public class MazeTest {
         Cell down = maze.getCell(new Coordinate(2, 1));
         Cell right = maze.getCell(new Coordinate(1, 2));
 
-        ArrayList<Cell> expectedNeighbors = new ArrayList<>();
-        expectedNeighbors.add(up);
-        expectedNeighbors.add(left);
-        expectedNeighbors.add(down);
-        expectedNeighbors.add(right);
+        List<Cell> expectedNeighbors = List.of(up, left, down, right);
 
         List<Cell> neighbors = maze.getNeighbors(cell);
 
@@ -85,41 +72,32 @@ public class MazeTest {
 
     @Test
     public void getPassageNeighbors_NoPassageNeighbors() {
-        Maze maze = mazeWithNoPassages;
+        Maze maze = initMazeWithNoPassages();
 
         Cell cell = new Cell(0, 0, null);
 
         List<Coordinate> passageNeighborsCoordinates = maze.getPassageNeighbors(cell.toCoordinate());
         List<Cell> passageNeighborsCells = maze.getPassageNeighbors(cell);
 
-
-        assertEquals(passageNeighborsCoordinates.size(), 0);
         assertTrue(passageNeighborsCoordinates.isEmpty());
-
-        assertEquals(passageNeighborsCells.size(), 0);
         assertTrue(passageNeighborsCells.isEmpty());
     }
 
     @Test
     public void getPassageNeighbors_TwoPassageNeighbors() {
-        Maze maze = mazeWithPassageRow;
+        Maze maze = initMazeWithPassageRow();
 
         Cell cell = maze.getCell(new Coordinate(0, 1));
         Cell leftPassage = maze.getCell(new Coordinate(0, 0));
         Cell rightPassage = maze.getCell(new Coordinate(0, 2));
 
-        ArrayList<Coordinate> expectedCoordinates = new ArrayList<>();
-        expectedCoordinates.add(leftPassage.toCoordinate());
-        expectedCoordinates.add(rightPassage.toCoordinate());
-
-        ArrayList<Cell> expectedCells = new ArrayList<>();
-        expectedCells.add(leftPassage);
-        expectedCells.add(rightPassage);
+        List<Coordinate> expectedCoordinates = List.of(leftPassage.toCoordinate(), 
+                                                       rightPassage.toCoordinate());
+        List<Cell> expectedCells = List.of(leftPassage, rightPassage);
 
 
         List<Coordinate> passageNeighborsCoordinates = maze.getPassageNeighbors(cell.toCoordinate());
         List<Cell> passageNeighborsCells = maze.getPassageNeighbors(cell);
-
 
         assertEquals(passageNeighborsCoordinates.size(), expectedCoordinates.size());
         assertTrue(expectedCoordinates.containsAll(passageNeighborsCoordinates));
@@ -130,13 +108,11 @@ public class MazeTest {
 
     @Test
     public void getUnsetNeighbors_NoUnsetNeighbors() {
-        List<Coordinate> expectedCoordinates = List.of();
-
+        Maze maze = initMazeWithNoPassages();
         Coordinate coordinate = new Coordinate(1, 1);
 
-        List<Coordinate> unsetNeighborsCoordinates = mazeWithNoPassages.getUnsetNeighbors(coordinate);
+        List<Coordinate> unsetNeighborsCoordinates = maze.getUnsetNeighbors(coordinate);
 
-        assertEquals(unsetNeighborsCoordinates.size(), 0);
         assertTrue(unsetNeighborsCoordinates.isEmpty());
     }
 
@@ -148,9 +124,8 @@ public class MazeTest {
         Cell leftPassage = maze.getCell(new Coordinate(0, 0));
         Cell rightPassage = maze.getCell(new Coordinate(0, 2));
 
-        List<Coordinate> expectedCoordinates = new ArrayList<>();
-        expectedCoordinates.add(leftPassage.toCoordinate());
-        expectedCoordinates.add(rightPassage.toCoordinate());
+        List<Coordinate> expectedCoordinates = List.of(leftPassage.toCoordinate(),
+                                                       rightPassage.toCoordinate());
 
         List<Coordinate> passageNeighborsCoordinates = maze.getUnsetNeighbors(cell.toCoordinate());
 

@@ -3,7 +3,6 @@ package backend.academy;
 import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.solver.BFSSolver;
 import backend.academy.presentation.RenderImpl;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -21,17 +20,19 @@ public class RenderTest {
             ███████
             """;
 
-    private static final Coordinate start = new Coordinate(0, 0);
-    private static final Coordinate end = new Coordinate(0, 3);
+    private static final List<Coordinate> path = List.of(
+        new Coordinate(0, 0),
+        new Coordinate(0, 1),
+        new Coordinate(0, 2),
+        new Coordinate(0, 3)
+    );
+
 
     @Test
     public void renderMazeAndPathCheck() {
         Maze maze = initMazeWithPassageFirstRow();
 
-        BFSSolver solver = new BFSSolver();
         RenderImpl render = new RenderImpl();
-
-        List<Coordinate> path = solver.solve(maze, start, end);
 
         String realPic = render.render(maze, path);
 

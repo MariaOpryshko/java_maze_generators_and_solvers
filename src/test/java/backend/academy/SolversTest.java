@@ -2,84 +2,128 @@ package backend.academy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.List;
-import java.util.Scanner;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
+import backend.academy.data.Cell;
 import backend.academy.data.Coordinate;
 import backend.academy.data.Maze;
-import backend.academy.logic.Engine;
-import backend.academy.logic.generator.KruskalGenerator;
-import backend.academy.logic.generator.api.Generator;
 import backend.academy.logic.solver.AStarSolver;
 import backend.academy.logic.solver.BFSSolver;
 import backend.academy.logic.solver.api.Solver;
 
 public class SolversTest {
-    private final Maze maze;
-    private final List<Coordinate> startAndEnd;
-    private final List<Coordinate> allPassages;
-
-    public SolversTest() {
-        InputStream inputStream = System.in;
-        Scanner scanner = new Scanner(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
-        Engine engine = new Engine(scanner);
-        Generator generator = new KruskalGenerator();
-
-        this.maze = generator.generate(20, 20);
-        this.startAndEnd = engine.chooseStartAndEnd(maze);
-        this.allPassages = maze.getAllPassages();
-    }
+     /* 
+    ███████
+    █◇▫▓▓◇█
+    █▓▫▓ ▫█
+    █▫▫ ▓▫█
+    █▫▓▓▫▫█
+    █▫▫▫▫▓█
+    ███████
+     */
+    private static final Maze maze = initMaze();
+    private static final Coordinate start = maze.getCell(new Coordinate(0, 0)).toCoordinate();
+    private static final Coordinate end = maze.getCell(new Coordinate(0, 4)).toCoordinate();
+    private static final List<Coordinate> correctPath = initPath();
 
     @Test
-    public void AStarSolverTest_CheckConnectivityAndTypesOfPath() {
+    public void AStarSolverTest() {
         Solver solver = new AStarSolver();
 
-        List<Coordinate> path = solver.solve(maze, startAndEnd.getFirst(), startAndEnd.getLast());
+        List<Coordinate> path = solver.solve(maze, start, end);
 
-        List<Coordinate> passageCellsInPath = path.stream()
-            .filter(allPassages::contains)
-            .toList();
-
-        boolean connectFlag = checkConnectivity(path);
-
-        assertTrue(connectFlag);
-        assertEquals(path.size(), passageCellsInPath.size());
+        assertEquals(path.size(), correctPath.size());
+        assertTrue(correctPath.containsAll(path));
     }
 
     @Test
-    public void BFSSolverTest_CheckConnectivityAndTypesOfPath() {
+    public void BFSSolverTest() {
         Solver solver = new BFSSolver();
 
-        List<Coordinate> path = solver.solve(maze, startAndEnd.getFirst(), startAndEnd.getLast());
+        List<Coordinate> path = solver.solve(maze, start, end);
 
-        List<Coordinate> passageCellsInPath = path.stream()
-            .filter(allPassages::contains)
-            .toList();
-
-        boolean connectFlag = checkConnectivity(path);
-
-        assertTrue(connectFlag);
-        assertEquals(path.size(), passageCellsInPath.size());
+        assertEquals(path.size(), correctPath.size());
+        assertTrue(correctPath.containsAll(path));
     }
 
-    private boolean checkConnectivity(List<Coordinate> path) {
-        for (int i = 0; i < path.size() - 1; i++) {
+    /* 
+    ███████
+    █  ▓▓ █
+    █▓ ▓  █
+    █   ▓ █
+    █ ▓▓  █
+    █    ▓█
+    ███████
+     */
+    private static Maze initMaze() {
+        Maze maze = new Maze(5, 5);
 
-            Coordinate current = path.get(i);
-            Coordinate next = path.get(i + 1);
+        //строка 0
+        maze.setCell(new Cell(0, 0, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(0, 1, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(0, 2, Cell.Type.WALL));
+        maze.setCell(new Cell(0, 3, Cell.Type.WALL));
+        maze.setCell(new Cell(0, 4, Cell.Type.PASSAGE));
 
-            boolean areNeighbors = (Math.abs(current.row() - next.row()) == 1 && current.col() == next.col()) ||
-                                   (Math.abs(current.col() - next.col()) == 1 && current.row() == next.row());
+        //строка 1
+        maze.setCell(new Cell(1, 0, Cell.Type.WALL));
+        maze.setCell(new Cell(1, 1, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(1, 2, Cell.Type.WALL));
+        maze.setCell(new Cell(1, 3, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(1, 4, Cell.Type.PASSAGE));
 
-            if (!areNeighbors) {
-                return false;
-            }
-        }
-        return true;
+        //строка 2
+        maze.setCell(new Cell(2, 0, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(2, 1, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(2, 2, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(2, 3, Cell.Type.WALL));
+        maze.setCell(new Cell(2, 4, Cell.Type.PASSAGE));
+
+        //строка 3
+        maze.setCell(new Cell(3, 0, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(3, 1, Cell.Type.WALL));
+        maze.setCell(new Cell(3, 2, Cell.Type.WALL));
+        maze.setCell(new Cell(3, 3, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(3, 4, Cell.Type.PASSAGE));
+
+        //строка 4
+        maze.setCell(new Cell(4, 0, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(4, 1, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(4, 2, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(4, 3, Cell.Type.PASSAGE));
+        maze.setCell(new Cell(4, 4, Cell.Type.WALL));
+
+
+        return maze;
+    }
+
+    /* 
+    ███████
+    █◇▫▓▓◇█
+    █▓▫▓ ▫█
+    █▫▫ ▓▫█
+    █▫▓▓▫▫█
+    █▫▫▫▫▓█
+    ███████
+     */
+    private static List<Coordinate> initPath() {
+        return List.of(
+            new Coordinate(0, 0),
+            new Coordinate(0, 1),
+            new Coordinate(1, 1),
+            new Coordinate(2, 1),
+            new Coordinate(2, 0),
+            new Coordinate(3, 0),
+            new Coordinate(4, 0),
+            new Coordinate(4, 1),
+            new Coordinate(4, 2),
+            new Coordinate(4, 3),
+            new Coordinate(3, 3),
+            new Coordinate(3, 4),
+            new Coordinate(2, 4),
+            new Coordinate(1, 4),
+            new Coordinate(0, 4)
+        );
     }
 
 }
