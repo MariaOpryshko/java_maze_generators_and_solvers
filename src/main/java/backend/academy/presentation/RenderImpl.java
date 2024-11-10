@@ -16,7 +16,7 @@ public class RenderImpl implements Render {
 
     public String render(Maze maze, List<Coordinate> path) {
         StringBuilder mazePicture = new StringBuilder();
-        
+
         String frameLine = String.valueOf(FRAME_SYM).repeat(maze.width() + 2 * FRAME_WIDTH) + System.lineSeparator();
 
         mazePicture.append(frameLine);
